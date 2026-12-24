@@ -1,5 +1,7 @@
 # Conversão / Conversion
 
+[Recursos / Resources](services.md) · [Validação / Evidence](bindings.md) · [Exemplos / Examples](integration.md) · [Funções / Functions](pr-functions.md)
+
 ## PT
 
 1. Faça a [análise](analyze.md) e confirme o objetivo Forge. Portar é substituir os caminhos internos da origem preservando as entradas, saídas e dados observáveis. Se a intenção for continuar com vários provedores, use [ponte](bridge.md).

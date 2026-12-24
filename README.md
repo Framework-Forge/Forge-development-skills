@@ -1,10 +1,12 @@
 # Forge Development Skills
 
-**Português** · [Primeiro pedido](#primeiro-pedido) · [24 atalhos](#comandos) · [Exemplo de conversa](#exemplo-de-conversa) · [Instalação](#terminal) · [Terminal](#ferramentas) · [Receita](#servidor)
+**Português** · [Primeiro pedido](#primeiro-pedido) · [26 atalhos](#comandos) · [Exemplo de conversa](#exemplo-de-conversa) · [Instalação](#terminal) · [Terminal](#ferramentas) · [Receita](#servidor)
 
-**English** · [Get started](#english) · [24 shortcuts](#commands) · [Sample conversation](#sample-conversation) · [Installation](#installation) · [Terminal](#tools) · [Server recipe](#server-recipe)
+**English** · [Get started](#english) · [26 shortcuts](#commands) · [Sample conversation](#sample-conversation) · [Installation](#installation) · [Terminal](#tools) · [Server recipe](#server-recipe)
 
 [Site da Forge](https://framework-forge.github.io/site/#inicio) · [Kit completo / Full kit](https://raw.githubusercontent.com/Framework-Forge/Forge-development-skills/main/dist/forge-kit.zip) · [Skill para chat / Chat skill](https://raw.githubusercontent.com/Framework-Forge/Forge-development-skills/main/dist/forge-development-skills.zip)
+
+[66 recursos / Resources](references/services.md) · [Contratos / Contracts](references/bindings.md) · [PR Bridge](references/pr-functions.md) · [Exemplos em Lua / Lua examples](references/integration.md)
 
 ## Primeiro pedido
 
@@ -39,7 +41,7 @@ Confira [casos de teste] e informe o que ainda precisa de teste no jogo.
 
 ## Comandos
 
-Há **12 tarefas e 24 atalhos**. Os dois nomes de cada linha escolhem o mesmo guia. Use apenas um por pedido. Os nomes de comando em português são escritos sem acento. Clique no nome da tarefa para ler o guia completo.
+Há **13 tarefas e 26 atalhos**. Os dois nomes de cada linha escolhem o mesmo guia. Use apenas um por pedido. Os nomes de comando em português são escritos sem acento. Clique no nome da tarefa para ler o guia completo.
 
 **No Codex**, substitua `/` por `$` em qualquer exemplo da tabela. Se o chat não reconhecer o atalho, selecione a skill principal e escreva o pedido em linguagem natural. Por exemplo, “Use as regras da Forge para revisar minha_loja. Procure cobranças duplicadas e mostre as evidências sem editar arquivos.”
 
@@ -49,6 +51,7 @@ Há **12 tarefas e 24 atalhos**. Os dois nomes de cada linha escolhem o mesmo gu
 | [Analisar](references/analyze.md) · `/analisar` · `/analyze` | `/analisar meu_job Identifique o framework e quem paga o salário.` | Mapeia dependências e chamadas com arquivo e linha, sem editar. Indica incertezas. |
 | [Consultar](references/lookup.md) · `/consultar` · `/lookup-forge` | `/consultar Como verificar o dono do celular ativo no servidor?` | Localiza o serviço responsável e o contrato público PR. Informa se a API precisa ser confirmada na sua versão. |
 | [Converter para Forge](references/conversion.md) · `/conversao` · `/conversion` | `/conversao minha_loja Converta de ESX para Forge. Preserve preços e estoque.` | Mapeia as chamadas antigas, adapta apenas a loja e compara o comportamento antes e depois. |
+| [Integrar serviços](references/integration.md) · `/integrar` · `/integrate` | `/integrar minha_garagem Mostre combustível e chaves. Confira a quilometragem antes de editar.` | Confere o lado, o provedor e os retornos por operação. Informa as lacunas sem editar o PR ou chamar eventos privados. |
 | [Adicionar compatibilidade](references/bridge.md) · `/ponte` · `/bridge` | `/ponte minha_garagem Adicione suporte à Forge e mantenha QB e ESX.` | Cria o adaptador no próprio recurso, seleciona um provedor por operação e evita registros duplicados. |
 | [Criar recurso](references/create.md) · `/criar` · `/create` | `/criar meu_job Crie uma consulta de turno sem pagar salário.` | Prepara manifesto, cliente, servidor e consulta via PR. Explica como testar sem conceder recompensas. |
 | [Criar interface](references/frontend.md) · `/interface-forge` · `/forge-ui` | `/interface-forge meu_job Mostre o turno em um painel que fecha com Esc.` | Adapta o visual Forge, trata carregamento e falha, devolve o foco ao fechar e verifica a reabertura. |
@@ -59,6 +62,10 @@ Há **12 tarefas e 24 atalhos**. Os dois nomes de cada linha escolhem o mesmo gu
 | [Verificar mapa](references/map.md) · `/mapa` · `/map-forge` | `/mapa meu_mlo Verifique por que a parede aparece mas o jogador atravessa.` | Confere manifesto, arquivos de colisão e dependências. Indica quais testes de câmera e movimento exigem o jogo. |
 
 **Como escolher** — use `/consultar` para descobrir qual API está disponível e `/analisar` para entender o código de um recurso. Escolha `/conversao` quando a Forge for o destino da portabilidade. Escolha `/ponte` quando quiser continuar atendendo outros frameworks.
+
+### Integração com os recursos da Forge
+
+Abra o [índice de 66 recursos](references/services.md) ou digite `/consultar forge-npwd-mail Como confirmar o dono do aparelho ativo?`. Para implementar use `/integrar` ou `$integrar` no Codex. O [catálogo do Pierre](https://pierremoraes-ofc.github.io/portifolio/#docs/pr_bridge) é uma referência histórica. Leia a [legenda dos testes](references/bindings.md) antes de usar uma função. O nome de um export não comprova acesso pelo PR.
 
 ## Exemplo de conversa
 
@@ -180,6 +187,8 @@ Execute os comandos abaixo na pasta que contém `forge.py`. Eles rodam no seu co
 | `python -B forge.py rules on "../projeto" --tool codex` | Adiciona instruções para as próximas sessões. |
 | `python -B forge.py rules status "../projeto" --tool codex` | Consulta as instruções locais sem alterá-las. |
 | `python -B forge.py rules off "../projeto" --tool codex` | Retira apenas o bloco de regras gerenciado. |
+| `python -B forge.py lookup GetFuel --resource cdn-fuel --kind adapter` | Busca localmente por nome. Omita os filtros para consultar todos os guias. `--json` retorna dados estruturados. |
+| `python -B forge.py lookup GetFuel --resource forge-garage --kind usage` | Veja onde a garagem consulta o PR Bridge e siga o link do provedor na tabela do guia. |
 | `python -B forge.py scan "../meu_job"` | Busca indícios de frameworks e integrações em um recurso e imprime o resultado em JSON. |
 | `python -B forge.py new "../meu_recurso"` | Gera a estrutura Lua básica em uma pasta nova. |
 | `python -B forge.py new "../meu_painel" --ui` | Inclui também a interface NUI de exemplo. |
@@ -263,7 +272,7 @@ Check [test cases] and tell me what still needs in-game testing.
 
 ## Commands
 
-**12 workflows, 24 shortcuts.** Each English and Portuguese pair selects the same guide. Use one name per request. Follow a task link for the detailed workflow.
+**13 workflows, 26 shortcuts.** Each English and Portuguese pair selects the same guide. Use one name per request. Follow a task link for the detailed workflow.
 
 **In Codex**, replace `/` with `$` in any example below. If your chat does not recognize shortcuts, select the main skill and ask in plain language. For example, “Use Forge rules to review my_shop. Check for duplicate charges and show evidence without editing files.”
 
@@ -273,6 +282,7 @@ Check [test cases] and tell me what still needs in-game testing.
 | [Analyze](references/analyze.md) · `/analyze` · `/analisar` | `/analyze my_job Identify the framework and who issues paychecks.` | Trace dependencies and calls, cite files and lines, report uncertainty and leave files untouched. |
 | [Look up a service](references/lookup.md) · `/lookup-forge` · `/consultar` | `/lookup-forge How can the server check who owns the active phone?` | Identify the owning service and public PR contract. Flag anything that needs verification on your version. |
 | [Convert to Forge](references/conversion.md) · `/conversion` · `/conversao` | `/conversion my_shop Port from ESX to Forge. Preserve prices and stock.` | Map old calls, adapt only the shop and compare behavior before and after. |
+| [Integrate services](references/integration.md) · `/integrate` · `/integrar` | `/integrate my_garage Show fuel and key access. Check mileage support before editing.` | Checks side, provider and results per operation. Reports unresolved paths without patching PR or calling private events. |
 | [Add compatibility](references/bridge.md) · `/bridge` · `/ponte` | `/bridge my_garage Add Forge support and keep QB and ESX working.` | Keep the adapter in the resource, select one provider per operation and prevent duplicate registrations. |
 | [Create a resource](references/create.md) · `/create` · `/criar` | `/create my_job Add a duty status check without issuing paychecks.` | Prepare a manifest, client, server and a PR Bridge query. Explain how to test without granting rewards. |
 | [Build a UI](references/frontend.md) · `/forge-ui` · `/interface-forge` | `/forge-ui my_job Show duty status in a panel that closes on Escape.` | Apply the Forge design, handle loading and failure, release focus and check reopening. |
@@ -283,6 +293,10 @@ Check [test cases] and tell me what still needs in-game testing.
 | [Check a map](references/map.md) · `/map-forge` · `/mapa` | `/map-forge my_mlo Players can walk through a visible wall. Investigate.` | Inspect the manifest, collision files and dependencies. List camera and movement checks that need FiveM. |
 
 Choose `/lookup-forge` to find an API and `/analyze` to understand an existing resource. Use `/conversion` to port to Forge or `/bridge` to keep support for multiple frameworks.
+
+### Integrating Forge resources
+
+Open the [66-resource index](references/services.md) or try `/lookup-forge forge-npwd-mail How do I verify the active owner?`. For implementation use `/integrate` or `$integrate` in Codex. [Pierre's catalog](https://pierremoraes-ofc.github.io/portifolio/#docs/pr_bridge) is a historical reference. Check the [test legend](references/bindings.md) before use. An export name does not establish PR access.
 
 ## Sample conversation
 
@@ -373,6 +387,8 @@ Run these in the directory containing `forge.py`. For help use `python -B forge.
 | `python -B forge.py rules on "../project" --tool codex` | Add instructions for future sessions. |
 | `python -B forge.py rules status "../project" --tool codex` | Inspect local project instructions without changing them. |
 | `python -B forge.py rules off "../project" --tool codex` | Remove the managed rules block only. |
+| `python -B forge.py lookup GetFuel --resource cdn-fuel --kind adapter` | Search offline by name. Omit filters to search across guides. Use `--json` for structured output. |
+| `python -B forge.py lookup GetFuel --resource forge-garage --kind usage` | Find where the garage calls PR Bridge and follow the provider link in the guide. |
 | `python -B forge.py scan "../my_job"` | Find framework and integration markers and print JSON. |
 | `python -B forge.py new "../my_resource"` | Generate a basic Lua resource in a new directory. |
 | `python -B forge.py new "../my_panel" --ui` | Include the example NUI. |

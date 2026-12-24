@@ -1,5 +1,7 @@
 # Revisão / Review
 
+[Recursos / Resources](services.md) · [Validação / Evidence](bindings.md) · [Exemplos / Examples](integration.md) · [Funções / Functions](pr-functions.md)
+
 **PT** — Comece pelas falhas reproduzíveis mais graves. Dê arquivo e linha, gatilho, impacto, correção e evidência. Execute [análise](analyze.md). Confira o diff do recurso contra a cópia anterior. Mudanças externas, gravação de jogador em bag na Forge, veículo em cache, chamada direta a framework, escrita sem autoridade e mutações duplicadas requerem revisão. Falso positivo comum, `pr_lib.Player(id).state` é cache.
 
 **EN** — Report findings by impact with source line, reproduction, consequence, remedy and evidence. Compare against the previous consumer version. Review changes outside the consumer, player bags on Forge, vehicle state in cache, direct provider access, unauthorized writes and duplicate effects. A PR cache proxy with a state-like name is still cache.

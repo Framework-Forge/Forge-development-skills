@@ -1,5 +1,7 @@
 # Serviços da Forge / Forge services
 
+[Recursos / Resources](services.md) · [Validação / Evidence](bindings.md) · [Exemplos / Examples](integration.md) · [Funções / Functions](pr-functions.md)
+
 Esta edição consultou `forge-core` 1.1.9 e `pr_bridge` 1.4.16. O manual antigo documenta outra revisão. A presença de um script não prova que exista contrato público para qualquer operação. / This edition checked these manifest versions. The older manual targets another revision. A script on disk does not guarantee public integration.
 
 1. Ache o proprietário no [inventário de manifestos](inventory.md). / Find the owner by manifest.

@@ -19,6 +19,7 @@ ROUTES={
     'rules':('regras-forge','forge-rules','Aplicar as regras Forge','Apply Forge rules'),
     'frontend':('interface-forge','forge-ui','Criar interface NUI','Design Forge NUI'),
     'conversion':('conversao','conversion','Portar para Forge','Port to Forge'),
+    'integration':('integrar','integrate','Integrar serviços Forge com evidências PR','Integrate Forge services using PR evidence'),
     'bridge':('ponte','bridge','Adicionar PR Bridge ao consumidor','Add PR Bridge to a consumer'),
     'create':('criar','create','Criar recurso Forge','Create a Forge resource'),
     'analyze':('analisar','analyze','Analisar recurso FiveM','Analyze a FiveM resource'),
@@ -187,7 +188,12 @@ def main():
     r.add_argument('--tool',choices=['codex','claude','gemini','vscode','all'],default='all')
     r.add_argument('--dry-run',action='store_true')
     cmd.add_parser('scan').add_argument('path',type=Path)
+    import service_lookup
+    service_lookup.options(cmd.add_parser('lookup'))
     args=ap.parse_args()
+    if args.op=='lookup':
+        service_lookup.display(args)
+        return
     if args.op=='rules':
         from project_rules import apply
         apply(args.project,args.mode,args.tool,args.dry_run)

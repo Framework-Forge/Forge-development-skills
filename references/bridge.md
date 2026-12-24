@@ -1,5 +1,7 @@
 # Ponte local / Local bridge
 
+[Recursos / Resources](services.md) · [Validação / Evidence](bindings.md) · [Exemplos / Examples](integration.md) · [Funções / Functions](pr-functions.md)
+
 **PT** — Para manter várias bases, separe o domínio do script da adaptação ao PR. Adicione o [bootstrap](../assets/resource/fxmanifest.lua) uma vez. Em scripts existentes, mescle a ordem das entradas e os arquivos. Use `server/bridge.lua` e `client/bridge.lua` do alvo para expor operações pequenas do domínio. Normalize retornos na borda. Exemplo de contrato interno de servidor, `saldoDaConta(src, conta) → valor ou nil, motivo`. Um saldo zero é válido. Transporte indisponível nunca equivale a zero.
 
 Resolva cada capacidade pelo PR, com [seleção de estado](state.md) separada. Ative um único adaptador por operação. Se o produto original também precisar funcionar sem PR fora da Forge, mantenha isso como modo legado explícito do consumidor, sem importar PR ausente. O modelo fornecido exige PR em todas as bases. Uma falha de PR na Forge nunca ativa fallback direto. Teste com versão atualizada do PR numa cópia isolada, sem arquivos customizados no provedor.

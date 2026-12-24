@@ -22,6 +22,7 @@ Responda no idioma do usuário. / Answer in the user's language. Select one work
 | `/regras-forge` | `/forge-rules` | [Aplicar regras / Apply rules](references/rules.md) |
 | `/interface-forge` | `/forge-ui` | [Criar interface NUI / Design UI](references/frontend.md) |
 | `/conversao` | `/conversion` | [Portar ESX, QB, QBX, OX ou standalone para Forge / Port to Forge](references/conversion.md) |
+| `/integrar` | `/integrate` | [Integração por serviço / Integrate services](references/integration.md) |
 | `/ponte` | `/bridge` | [Adicionar PR preservando outras bases / Add a multi-framework PR adapter](references/bridge.md) |
 | `/criar` | `/create` | [Criar recurso / Scaffold](references/create.md) |
 | `/analisar` | `/analyze` | [Mapear sem editar / Read-only analysis](references/analyze.md) |
@@ -33,6 +34,12 @@ Responda no idioma do usuário. / Answer in the user's language. Select one work
 | `/consultar` | `/lookup-forge` | [Serviços, celular, academia, mochila / Domain lookup](references/lookup.md) |
 
 Use [decisões de projeto / engineering decisions](references/decisions.md) para selecionar testes de regressão por domínio. / Use the decision guide to select regression cases.
+
+## Integrações / Integrations
+
+Para qualquer recurso, abra o [índice por serviço](references/services.md) e apenas os guias dos envolvidos. Confira a [evidência](references/bindings.md) antes de sugerir uma API. O [catálogo histórico](references/pr-functions.md) inclui funções internas. Não use registros, aliases ou eventos privados como atalho. Consulta local opcional `python -B scripts/service_lookup.py GetFuel`.
+
+For any resource consult the [service index](references/services.md) and load just the relevant guides. Read the [evidence](references/bindings.md) before suggesting an API. The [historical catalog](references/pr-functions.md) includes internals. Never substitute private registrations, aliases or events for a proven public route.
 
 ## Quando aprofundar / On demand
 
