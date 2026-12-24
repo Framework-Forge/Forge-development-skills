@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forge • Painel do recurso</title>
+<link rel="stylesheet" href="forge.css">
+<script defer src="app.js"></script>
+</head>
+<body hidden>
+<main aria-labelledby="title">
+  <header>
+    <div class="brand" aria-hidden="true">F</div>
+    <div><small>FORGE FRAMEWORK</small><strong id="resource"></strong></div>
+    <button id="close" aria-label="Fechar painel">Esc <span aria-hidden="true">×</span></button>
+  </header>
+  <section>
+    <h1 id="title">Estado da sessão</h1>
+    <p>Consulte a disponibilidade do personagem neste recurso.</p>
+    <div class="card">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/>
+      </svg>
+      <div>Personagem<output id="status" aria-live="polite">Consultando…</output></div>
+      <i aria-hidden="true"></i>
+    </div>
+    <footer><span id="source">PR Bridge</span>
+      <button id="refresh">Atualizar</button>
+    </footer>
+  </section>
+</main>
+</body>
+</html>

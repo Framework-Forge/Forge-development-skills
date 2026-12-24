@@ -1,0 +1,37 @@
+:root {
+  color-scheme:dark;
+  --primary:#ff7a1a; --hover:#ff8c2a; --base:#0a0a0c; --card:#18181c;
+  --surface:#121214; --input:#0f0f11; --border:#2d2d35; --secondary:#b3b3bf;
+  --title:"Space Grotesk",system-ui,sans-serif;
+  --mono:"JetBrains Mono",monospace;
+}
+* {box-sizing:border-box}
+body {margin:0;background:transparent;color:#fff;font:16px/1.5 Inter,system-ui,sans-serif}
+body:not([hidden]) {display:grid;place-items:center;min-height:100vh;padding:16px}
+body.demo {background:radial-gradient(ellipse at 50% 10%,#382218,var(--base) 65%)}
+main {width:min(100%,520px);border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:0 24px 60px #0006}
+header,footer,.card {display:flex;align-items:center;gap:14px}
+header {padding:20px 24px;background:var(--base);border-bottom:1px solid var(--border)}
+header div:nth-child(2) {min-width:0}
+strong,small,output {display:block}
+strong {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand {display:grid;place-items:center;background:var(--primary);border-radius:12px;color:var(--base);font:700 24px var(--title);min-width:44px;height:44px}
+small {font:700 11px var(--mono);letter-spacing:.12em;color:var(--primary)}
+section {padding:clamp(16px,4vw,28px)}
+h1 {margin:0;font:700 26px var(--title);letter-spacing:-.035em}
+p {margin:6px 0 22px;color:var(--secondary)}
+.card {background:var(--card);border:1px solid var(--border);padding:18px;border-radius:12px;font-weight:600}
+.card svg {color:var(--primary)}
+output {color:var(--secondary);font-size:14px;font-weight:400}
+i {margin-left:auto;width:10px;height:10px;border-radius:50%;background:#f59e0b}
+[data-state=ready] i {background:#10b981}
+[data-state=error] i {background:#ef4444}
+footer {margin-top:24px;color:var(--secondary);font:13px var(--mono);flex-wrap:wrap}
+button {font:600 14px Inter,system-ui,sans-serif;margin-left:auto;background:var(--primary);color:var(--base);border:1px solid transparent;border-radius:8px;cursor:pointer;min-height:42px;padding:0 16px;transition:background .18s}
+button:hover {background:var(--hover)}
+button:focus-visible {outline:2px solid #fff;outline-offset:3px}
+button:disabled {opacity:.65;cursor:wait}
+#close {background:var(--card);color:white;border-color:var(--border);white-space:nowrap;padding:0 12px}
+#close:hover {border-color:var(--primary)}
+#close span {margin-left:6px}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
